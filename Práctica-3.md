@@ -10,3 +10,20 @@
 ### Objetivos Específicos 
 * Automatizar la extracción y visualización de información de texto mediante scripts.
 * Evaluar un correcto funcionamiento de scripts desarrollados en bash aplicando criterios de adaptabilidad a cambios futuros.
+
+# Desarrollo
+## Script 1:
+
+## Script 2:
+
+# Conclusiones
+*
+*
+
+# Recomendaciones
+*
+*
+
+# Referencias
+*
+*
