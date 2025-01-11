@@ -13,7 +13,7 @@
 
 # Desarrollo
 ## Script 1:
-#!/bin/bash
+```#!/bin/bash
 
 # Función para listar los usuarios existentes en el sistema
 function listar_usuarios() {
@@ -103,7 +103,7 @@ function menu() {
 }
 
 # Iniciar el menú
-menu
+menu```
 
 
 
