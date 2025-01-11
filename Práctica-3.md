@@ -103,7 +103,7 @@ function menu() {
 }
 
 # Iniciar el menú
-menu```
+menu
 
 
 ## Script 2:
