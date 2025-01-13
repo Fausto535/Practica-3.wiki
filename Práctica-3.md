@@ -15,6 +15,7 @@
 ## Script 1:
 ```#!/bin/bash
 
+
 # Función para listar los usuarios existentes en el sistema
 function listar_usuarios() {
     echo "Usuarios del sistema:"
@@ -107,6 +108,50 @@ menu
 
 
 ## Script 2:
+
+#!/bin/bash
+
+# Variables
+ARCHIVO="logs.csv"
+DESTINO_SERVIDOR="/ruta/destino/"
+USUARIO="usuario@servidor"
+FECHA=$(date +%d_%m_%Y)
+
+# Subir archivo al servidor
+echo "Subiendo archivo al servidor..."
+scp $ARCHIVO $USUARIO:$DESTINO_SERVIDOR
+
+# Conectarse al servidor
+ssh $USUARIO << 'EOF'
+
+# Ir a la carpeta donde se subió el archivo
+cd /ruta/destino/
+
+# Filtrar datos únicos
+echo "Filtrando datos únicos..."
+awk -F',' '{print $1, $2, $3}' logs.csv | sort | uniq > datos_unicos.txt
+cat datos_unicos.txt
+
+# Seleccionar un nombre de usuario
+echo "Introduce el nombre completo del usuario:"
+read usuario
+
+# Visualizar nombre de evento y marca de tiempo
+awk -F',' -v user="$usuario" '$1 == user {print $2, $4}' logs.csv > eventos_usuario.txt
+cat eventos_usuario.txt
+
+# Generar archivo de salida
+ARCHIVO_SALIDA=${usuario// /_}-$FECHA.csv
+awk -F',' -v user="$usuario" '$1 == user {print $2 ";" $4}' logs.csv > $ARCHIVO_SALIDA
+
+# Enviar el archivo fuera del servidor
+scp $ARCHIVO_SALIDA $USUARIO:/ruta/destino_local/
+
+EOF
+
+# Indicar que el proceso ha terminado
+echo "Proceso completado. El archivo ha sido transferido y está listo para abrirse en Windows."
+
 
 ## Conclusiones
 
