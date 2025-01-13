@@ -111,46 +111,61 @@ menu
 
 #!/bin/bash
 
+#1
+
 # Variables
 ARCHIVO="logs.csv"
-DESTINO_SERVIDOR="/ruta/destino/"
-USUARIO="usuario@servidor"
-FECHA=$(date +%d_%m_%Y)
-
-# Subir archivo al servidor
-echo "Subiendo archivo al servidor..."
-scp $ARCHIVO $USUARIO:$DESTINO_SERVIDOR
-
-# Conectarse al servidor
-ssh $USUARIO << 'EOF'
-
-# Ir a la carpeta donde se subió el archivo
-cd /ruta/destino/
 
 # Filtrar datos únicos
 echo "Filtrando datos únicos..."
-awk -F',' '{print $1, $2, $3}' logs.csv | sort | uniq > datos_unicos.txt
+awk -F',' '{print $2, $6, $9}' $ARCHIVO | sort | uniq > datos_unicos.txt
 cat datos_unicos.txt
 
-# Seleccionar un nombre de usuario
+echo "Filtrado completo. Los valores únicos se han guardado en 'datos_unicos.txt'."
+
+2#
+
+# Variables
+ARCHIVO="logs.csv"
+DATOS_UNICOS="datos_unicos.txt"
+
+# Mostrar los nombres únicos de usuario
+echo "Lista de nombres de usuario:"
+cat $DATOS_UNICOS
+
+# Seleccionar un nombre completo de usuario
 echo "Introduce el nombre completo del usuario:"
 read usuario
 
-# Visualizar nombre de evento y marca de tiempo
-awk -F',' -v user="$usuario" '$1 == user {print $2, $4}' logs.csv > eventos_usuario.txt
-cat eventos_usuario.txt
+# Visualizar nombre de evento y marca de tiempo sin repetir eventos
+echo "Mostrando eventos y marcas de tiempo para el usuario: $usuario"
+awk -F',' -v user="$usuario" '$2 == "\""user"\"" {print $6, $1}' $ARCHIVO | sort | uniq
+
+#3
+
+# Variables
+ARCHIVO="logs.csv"
+DATOS_UNICOS="datos_unicos.txt"
+FECHA=$(date +%d_%m_%Y)
+
+# Mostrar los nombres únicos de usuario
+echo "Lista de nombres de usuario:"
+cat $DATOS_UNICOS
+
+# Seleccionar un nombre completo de usuario
+echo "Introduce el nombre completo del usuario:"
+read usuario
+
+# Visualizar nombre de evento y marca de tiempo sin repetir eventos
+echo "Mostrando eventos y marcas de tiempo para el usuario: $usuario"
+awk -F',' -v user="$usuario" '$2 == "\""user"\"" {print $6, $1}' $ARCHIVO | sort | uniq
 
 # Generar archivo de salida
 ARCHIVO_SALIDA=${usuario// /_}-$FECHA.csv
-awk -F',' -v user="$usuario" '$1 == user {print $2 ";" $4}' logs.csv > $ARCHIVO_SALIDA
+awk -F',' -v user="$usuario" '$2 == "\""user"\"" {print $6 ";" $1}' $ARCHIVO | sort | uniq > $ARCHIVO_SALIDA
 
-# Enviar el archivo fuera del servidor
-scp $ARCHIVO_SALIDA $USUARIO:/ruta/destino_local/
-
-EOF
-
-# Indicar que el proceso ha terminado
-echo "Proceso completado. El archivo ha sido transferido y está listo para abrirse en Windows."
+# Mostrar mensaje de éxito
+echo "Archivo generado: $ARCHIVO_SALIDA"
 
 
 ## Conclusiones
