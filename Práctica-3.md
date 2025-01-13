@@ -168,7 +168,7 @@ awk -F',' -v user="$usuario" '$2 == "\""user"\"" {print $6 ";" $1}' $ARCHIVO | s
 echo "Archivo generado: $ARCHIVO_SALIDA"
 
 
-## Conclusiones
+# Conclusiones
 
 Los scripts en bash proporcionan una forma eficiente y efectiva de automatizar tareas repetitivas en el entorno de Linux, ahorrando tiempo y reduciendo errores manuales.
 
