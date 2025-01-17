@@ -1,7 +1,8 @@
 # Resumen
 
 # Introducción
-* El Uso de AWK en Scripts de Bash amplifica su capacidad para automatizar tareas repetitivas y complejas. Los scripts que utilizan AWK pueden procesar rápidamente grandes volúmenes de datos, lo que es especialmente útil en entornos de administración de sistemas, desarrollo web y análisis de datos.
+* AWK es una herramienta esencial para cualquier administrador de sistemas o programador que trabaje con datos en archivos de texto. Su capacidad para realizar operaciones complejas de manera sencilla y eficiente lo convierte en una adición poderosa a cualquier conjunto de herramientas de scripting.
+El Uso de AWK en Scripts de Bash amplifica su capacidad para automatizar tareas repetitivas y complejas. Los scripts que utilizan AWK pueden procesar rápidamente grandes volúmenes de datos, lo que es especialmente útil en entornos de administración de sistemas, desarrollo web y análisis de datos.
 # Objetivos
 
 ### Objetivo General
