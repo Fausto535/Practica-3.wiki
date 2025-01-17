@@ -14,7 +14,7 @@
 # Desarrollo
 ## Script 1:
 
-\```function listar_usuarios() {
+```function listar_usuarios() {
     echo "Usuarios del sistema:"
     cut -d: -f1 /etc/passwd
 }
