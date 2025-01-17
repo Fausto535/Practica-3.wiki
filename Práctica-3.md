@@ -21,8 +21,8 @@
 
     cut -d: -f1 /etc/passwd
 
-}
-`
+}`
+
 * Función para listar todos los grupos existentes en el sistema
 
 `function listar_grupos() {
