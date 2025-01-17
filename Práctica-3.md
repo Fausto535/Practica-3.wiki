@@ -17,6 +17,7 @@
 * Función para listar los usuarios existentes en el sistema
 
 ```
+#!/bin/bash
 function listar_usuarios() {
     echo "Usuarios del sistema:"
     cut -d: -f1 /etc/passwd
@@ -121,6 +122,7 @@ function menu() {
 ```
 menu
 ```
+## Script 2:
 
 
 
