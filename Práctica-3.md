@@ -16,8 +16,11 @@
 * Función para listar los usuarios existentes en el sistema
 
 `function listar_usuarios() {
+
     echo "Usuarios del sistema:"
+
     cut -d: -f1 /etc/passwd
+
 }
 `
 * Función para listar todos los grupos existentes en el sistema
