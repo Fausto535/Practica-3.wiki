@@ -14,6 +14,8 @@
 # Desarrollo
 ## Script 1:
 
+* Función para listar los usuarios existentes en el sistema
+
 ```
 function listar_usuarios() {
     echo "Usuarios del sistema:"
@@ -21,35 +23,28 @@ function listar_usuarios() {
 }
 ```
 
-
-
-
-* Función para listar los usuarios existentes en el sistema
-
-function listar_usuarios() {
-echo "Usuarios del sistema:"
-cut -d: -f1 /etc/passwd
-}
-
 * Función para listar todos los grupos existentes en el sistema
 
-`function listar_grupos() {
+```
+function listar_grupos() {
     echo "Grupos del sistema:"
     cut -d: -f1 /etc/group
 }
-`
+```
 * Función para listar las terminales disponibles en el sistema
 
-`function listar_terminales() {
+```
+function listar_terminales() {
     echo "Terminales disponibles:"
     ls /dev/pts
     echo  "Shells validos en el sistema:"
     cat /etc/shells | sort | uniq
 }
-`
+```
 * Función para mostrar los grupos a los que pertenece un usuario
 
-`function grupos_usuario() {
+```
+function grupos_usuario() {
     read -p "Ingrese el nombre de usuario: " usuario
     if id "$usuario" &>/dev/null; then
         echo "Grupos a los que pertenece $usuario:"
@@ -57,10 +52,12 @@ cut -d: -f1 /etc/passwd
     else
         echo "Error: El usuario $usuario no existe."
     fi
-}`
+}
+```
 * Función para mostrar los usuarios de un grupo
 
-`function usuarios_grupo() {
+```
+function usuarios_grupo() {
     read -p "Ingrese el nombre del grupo: " grupo
     if getent group "$grupo" &>/dev/null; then
         echo "Usuarios en el grupo $grupo:"
@@ -68,10 +65,12 @@ cut -d: -f1 /etc/passwd
     else
         echo "Error: El grupo $grupo no existe."
     fi
-}`
+}
+```
 * Función para mostrar toda la información disponible respecto a un usuario
 
-`function informacion_usuario() {
+```
+function informacion_usuario() {
     read -p "Ingrese el nombre de usuario: " usuario
     if id "$usuario" &>/dev/null; then
         echo "Información del usuario $usuario:"
@@ -88,10 +87,11 @@ cut -d: -f1 /etc/passwd
         echo "Error: El usuario $usuario no existe."
     fi
 }
-`
+```
 * Función del menú
 
-`function menu() {
+```
+function menu() {
     while true; do
         echo "Menú de opciones:"
         echo "1. Listar los usuarios existentes en el sistema"
@@ -115,10 +115,12 @@ cut -d: -f1 /etc/passwd
         esac
     done
 }
-`
+```
 * Iniciar el menú
 
-`menu`
+```
+menu
+```
 
 
 
