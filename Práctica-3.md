@@ -1,9 +1,7 @@
 # Resumen
 
 # Introducción
-* Uso de AWK en Scripts
-
-** Integrar AWK en scripts de Bash amplifica su capacidad para automatizar tareas repetitivas y complejas. Los scripts que utilizan AWK pueden procesar rápidamente grandes volúmenes de datos, lo que es especialmente útil en entornos de administración de sistemas, desarrollo web y análisis de datos.
+* El Uso de AWK en Scripts de Bash amplifica su capacidad para automatizar tareas repetitivas y complejas. Los scripts que utilizan AWK pueden procesar rápidamente grandes volúmenes de datos, lo que es especialmente útil en entornos de administración de sistemas, desarrollo web y análisis de datos.
 # Objetivos
 
 ### Objetivo General
