@@ -188,21 +188,17 @@ awk -F',' -v user="$usuario" '$2 == "\""user"\"" {print $6 ";" $1}' $ARCHIVO | s
 echo "Archivo generado: $ARCHIVO_SALIDA"
 ```
 
-
-
-
-
 # Conclusiones
 
-Los scripts en bash proporcionan una forma eficiente y efectiva de automatizar tareas repetitivas en el entorno de Linux, ahorrando tiempo y reduciendo errores manuales.
+* Los scripts en bash proporcionan una forma eficiente y efectiva de automatizar tareas repetitivas en el entorno de Linux, ahorrando tiempo y reduciendo errores manuales.
 
-Evaluar y adaptar los scripts para asegurar su compatibilidad con cambios futuros es crucial para mantener su funcionalidad a largo plazo.
+* Evaluar y adaptar los scripts para asegurar su compatibilidad con cambios futuros es crucial para mantener su funcionalidad a largo plazo.
 
 ## Recomendaciones
 
-Continuar mejorando los scripts agregando nuevas funcionalidades según las necesidades del usuario.
+* Continuar mejorando los scripts agregando nuevas funcionalidades según las necesidades del usuario.
 
-Realizar pruebas periódicas y ajustes para asegurar la compatibilidad con futuras actualizaciones del sistema operativo.
+* Realizar pruebas periódicas y ajustes para asegurar la compatibilidad con futuras actualizaciones del sistema operativo.
 
 ## Referencias
 
