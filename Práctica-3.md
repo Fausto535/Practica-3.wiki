@@ -14,18 +14,21 @@
 # Desarrollo
 ## Script 1:
 * Función para listar los usuarios existentes en el sistema
+
 `function listar_usuarios() {
     echo "Usuarios del sistema:"
     cut -d: -f1 /etc/passwd
 }
 `
 * Función para listar todos los grupos existentes en el sistema
+
 `function listar_grupos() {
     echo "Grupos del sistema:"
     cut -d: -f1 /etc/group
 }
 `
 * Función para listar las terminales disponibles en el sistema
+
 `function listar_terminales() {
     echo "Terminales disponibles:"
     ls /dev/pts
@@ -34,6 +37,7 @@
 }
 `
 * Función para mostrar los grupos a los que pertenece un usuario
+
 `function grupos_usuario() {
     read -p "Ingrese el nombre de usuario: " usuario
     if id "$usuario" &>/dev/null; then
@@ -44,6 +48,7 @@
     fi
 }`
 * Función para mostrar los usuarios de un grupo
+
 `function usuarios_grupo() {
     read -p "Ingrese el nombre del grupo: " grupo
     if getent group "$grupo" &>/dev/null; then
@@ -54,6 +59,7 @@
     fi
 }`
 * Función para mostrar toda la información disponible respecto a un usuario
+
 `function informacion_usuario() {
     read -p "Ingrese el nombre de usuario: " usuario
     if id "$usuario" &>/dev/null; then
@@ -73,6 +79,7 @@
 }
 `
 * Función del menú
+
 `function menu() {
     while true; do
         echo "Menú de opciones:"
@@ -99,6 +106,7 @@
 }
 `
 * Iniciar el menú
+
 `menu`
 
 
