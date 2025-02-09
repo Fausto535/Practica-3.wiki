@@ -124,6 +124,8 @@ function menu() {
 menu
 ```
 ## Script 2:
+![image](https://github.com/user-attachments/assets/941e6f14-8b41-461a-a77f-45a9756e2ef9)
+
 
 ```
 #!/bin/bash
