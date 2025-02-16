@@ -234,6 +234,7 @@ awk -F',' -v user="$usuario" '$2 == "\""user"\"" {print $6 ";" $1}' $ARCHIVO | s
 echo "Archivo generado: $ARCHIVO_SALIDA"
 ```
 * Verificamos el archivo generado:
+![image](https://github.com/user-attachments/assets/4faaaeda-0762-4da7-8c52-c37a0cffcf2b)
 
 # Conclusiones
 
