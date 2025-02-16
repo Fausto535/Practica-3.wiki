@@ -236,6 +236,9 @@ echo "Archivo generado: $ARCHIVO_SALIDA"
 * Verificamos el archivo generado:
 ![image](https://github.com/user-attachments/assets/4faaaeda-0762-4da7-8c52-c37a0cffcf2b)
 
+* Enviar el archivo fuera del servidor:
+![image](https://github.com/user-attachments/assets/e55b7bd1-8a53-4447-afd6-40ffdd762cb5)
+
 # Conclusiones
 
 * Los scripts en bash proporcionan una forma eficiente y efectiva de automatizar tareas repetitivas en el entorno de Linux, ahorrando tiempo y reduciendo errores manuales.
