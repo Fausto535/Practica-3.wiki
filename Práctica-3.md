@@ -198,6 +198,41 @@ awk -F',' -v user="$usuario" '$2 == "\""user"\"" {print $6 ";" $1}' $ARCHIVO | s
 ```
 echo "Archivo generado: $ARCHIVO_SALIDA"
 ```
+* El script completo se verá de la siguiente manera:
+```
+#!/bin/bash
+
+# Ruta del archivo de logs
+ARCHIVO="logs.csv"
+
+# Filtrar datos únicos
+echo "Filtrando datos únicos..."
+awk -F',' '{print $2, $6, $9}' $ARCHIVO | sort | uniq > datos_unicos.txt
+echo "Filtrado completo. Los valores únicos se han guardado en 'datos_unicos.txt'."
+
+# Variables
+DATOS_UNICOS="datos_unicos.txt"
+FECHA=$(date +%d_%m_%Y)
+
+# Mostrar los nombres únicos de usuario
+echo "Lista de nombres de usuario:"
+cat $DATOS_UNICOS
+
+# Seleccionar un nombre completo de usuario
+echo "Introduce el nombre completo del usuario:"
+read usuario
+
+# Visualizar nombre de evento y marca de tiempo sin repetir eventos
+echo "Mostrando eventos y marcas de tiempo para el usuario: $usuario"
+awk -F',' -v user="$usuario" '$2 == "\""user"\"" {print $6, $1}' $ARCHIVO | sort | uniq
+
+# Generar archivo de salida
+ARCHIVO_SALIDA="${usuario// /_}-$FECHA.csv"
+awk -F',' -v user="$usuario" '$2 == "\""user"\"" {print $6 ";" $1}' $ARCHIVO | sort | uniq > $ARCHIVO_SALIDA
+
+# Mostrar mensaje de éxito
+echo "Archivo generado: $ARCHIVO_SALIDA"
+```
 
 # Conclusiones
 
