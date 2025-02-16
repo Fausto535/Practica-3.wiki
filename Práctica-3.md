@@ -256,3 +256,4 @@ echo "Archivo generado: $ARCHIVO_SALIDA"
 [Documentación de Bash](https://www.gnu.org/software/bash/manual/bash.html): Una guía completa sobre el uso y las funcionalidades de Bash.
 
 [Documentación de Linux](https://www.kernel.org/doc/html/latest/): Documentación oficial del kernel de Linux.
+[1] Free Software Foundation, "Bash Reference Manual," [Online]. Available: https://www.gnu.org/software/bash/manual/bash.html. [Accessed: ].
