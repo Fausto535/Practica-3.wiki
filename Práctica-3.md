@@ -253,7 +253,6 @@ echo "Archivo generado: $ARCHIVO_SALIDA"
 
 ## Referencias
 
-[Documentación de Bash](https://www.gnu.org/software/bash/manual/bash.html): Una guía completa sobre el uso y las funcionalidades de Bash.
+[1] Free Software Foundation, "Bash Reference Manual," [Online]. Available: https://www.gnu.org/software/bash/manual/bash.html. [Accessed: 10 Jan. 2025].
 
-[Documentación de Linux](https://www.kernel.org/doc/html/latest/): Documentación oficial del kernel de Linux.
-[1] Free Software Foundation, "Bash Reference Manual," [Online]. Available: https://www.gnu.org/software/bash/manual/bash.html. [Accessed: ].
+[1] freeCodeCamp, "Tutorial de Programación de Bash: Script de Shell de Linux y Línea de Comandos para Principiantes," [Online]. Available: https://www.freecodecamp.org/espanol/news/tutorial-de-programacion-de-bash-script-de-shell-de-linux-y-linea-de-comandos-para-principiantes/. [Accessed: 10 Jan. 2025].
