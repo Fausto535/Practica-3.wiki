@@ -134,7 +134,7 @@ touch procesar_logs.sh
 ```
 chmod +x procesar_logs.sh
 ```
-
+* Creamos el script dentro del archivo procesar_logs.sh utilizando el editor de texto nano: 
 ```
 #!/bin/bash
 ARCHIVO="logs.csv"
