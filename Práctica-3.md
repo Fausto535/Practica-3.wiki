@@ -124,7 +124,8 @@ function menu() {
 menu
 ```
 ## Script 2:
-![image](https://github.com/user-attachments/assets/941e6f14-8b41-461a-a77f-45a9756e2ef9)
+## Subir el archivo logs al servidor usando MobaXterm:
+![image](https://github.com/user-attachments/assets/9a826e46-d723-4fe9-aa80-4d836e2dba4c)
 
 
 ```
