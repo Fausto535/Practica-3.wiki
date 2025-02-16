@@ -233,6 +233,7 @@ awk -F',' -v user="$usuario" '$2 == "\""user"\"" {print $6 ";" $1}' $ARCHIVO | s
 # Mostrar mensaje de éxito
 echo "Archivo generado: $ARCHIVO_SALIDA"
 ```
+* Verificamos el archivo generado:
 
 # Conclusiones
 
