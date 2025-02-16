@@ -126,7 +126,14 @@ menu
 ## Script 2:
 ## Subir el archivo logs al servidor usando MobaXterm:
 ![image](https://github.com/user-attachments/assets/9a826e46-d723-4fe9-aa80-4d836e2dba4c)
-
+* Crear el archivo de script:
+```
+nano procesar_logs.sh
+```
+* Hacer el script ejecutable:
+```
+chmod +x procesar_logs.sh
+```
 
 ```
 #!/bin/bash
