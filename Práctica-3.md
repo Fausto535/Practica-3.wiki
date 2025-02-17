@@ -126,6 +126,101 @@ function menu() {
 ```
 menu
 ```
+*El script completo se verá de la siguiente manera:
+```
+#!/bin/bash
+function listar_usuarios() {
+    echo "Usuarios del sistema:"
+    cut -d: -f1 /etc/passwd
+}
+
+function listar_grupos() {
+    echo "Grupos del sistema:"
+    cut -d: -f1 /etc/group
+}
+
+function listar_terminales() {
+    echo "Terminales disponibles:"
+    ls /dev/pts
+    echo  "Shells validos en el sistema:"
+    cat /etc/shells | sort | uniq
+}
+
+function grupos_usuario() {
+    read -p "Ingrese el nombre de usuario: " usuario
+    if id "$usuario" &>/dev/null; then
+        echo "Grupos a los que pertenece $usuario:"
+        groups "$usuario"
+    else
+        echo "Error: El usuario $usuario no existe."
+    fi
+}
+
+function usuarios_grupo() {
+    read -p "Ingrese el nombre del grupo: " grupo
+    if getent group "$grupo" &>/dev/null; then
+        echo "Usuarios en el grupo $grupo:"
+        getent group "$grupo" | awk -F: '{print $4}'
+    else
+        echo "Error: El grupo $grupo no existe."
+    fi
+}
+
+function informacion_usuario() {
+    read -p "Ingrese el nombre de usuario: " usuario
+    if id "$usuario" &>/dev/null; then
+        echo "Información del usuario $usuario:"
+        echo "Grupos:"
+        groups "$usuario"
+        echo "Terminal:"
+        finger "$usuario" | grep -i terminal
+        echo "Permisos:"
+        sudo -l -U "$usuario"
+        echo "Contraseña:"
+        sudo chage -l "$usuario"
+        cat /etc/passwd | grep fgallegos
+    else
+        echo "Error: El usuario $usuario no existe."
+    fi
+}
+
+function menu() {
+    while true; do
+        echo "Menú de opciones:"
+        echo "1. Listar los usuarios existentes en el sistema"
+        echo "2. Listar todos los grupos existentes en el sistema"
+        echo "3. Listar las terminales disponibles en el sistema"
+        echo "4. Mostrar los grupos a los que pertenece un usuario"
+        echo "5. Mostrar los usuarios de un grupo"
+        echo "6. Mostrar toda la información disponible respecto a un usuario"
+        echo "7. Salir"
+        read -p "Seleccione una opción: " opcion
+
+        case $opcion in
+            1) listar_usuarios ;;
+            2) listar_grupos ;;
+            3) listar_terminales ;;
+            4) grupos_usuario ;;
+            5) usuarios_grupo ;;
+            6) informacion_usuario ;;
+            7) echo "Saliendo..."; exit 0 ;;
+            *) echo "Opción no válida, por favor intente de nuevo." ;;
+        esac
+    done
+}
+
+menu
+```
+* Usar el comando chmod para dar permisos de ejecución al script:
+```
+chmod +x gestion_usuarios.sh
+```
+* Ejecutar el script:
+```
+./gestion_usuarios.sh
+```
+![image](https://github.com/user-attachments/assets/e4e08638-2ef8-4c47-9d92-e56d7452e1c1)
+
 ## Script 2:
 ## Subir el archivo logs al servidor usando MobaXterm:
 ![image](https://github.com/user-attachments/assets/9a826e46-d723-4fe9-aa80-4d836e2dba4c)
