@@ -126,7 +126,7 @@ function menu() {
 ```
 menu
 ```
-*El script completo se verá de la siguiente manera:
+* El script completo se verá de la siguiente manera:
 ```
 #!/bin/bash
 function listar_usuarios() {
