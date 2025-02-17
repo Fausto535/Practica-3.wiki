@@ -1,3 +1,6 @@
+
+![logo2](https://github.com/user-attachments/assets/bbdab278-4380-4598-afe7-116150f13bce)
+
 # Resumen
 * En esta práctica, se exploran las capacidades de AWK dentro de scripts de Bash para manejar y procesar datos textuales de manera eficiente. AWK es una herramienta poderosa para el procesamiento de texto y permite realizar operaciones complejas con comandos sencillos y directos.
 # Introducción
